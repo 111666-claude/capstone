@@ -140,6 +140,7 @@ suite/fuzz/corpus
 *.s
 
 cstool/cstool
+csanalyze/csanalyze
 
 # android
 android-ndk-*

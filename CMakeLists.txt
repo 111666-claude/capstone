@@ -74,6 +74,7 @@ option(CAPSTONE_BUILD_MACOS_THIN "Disable universal2 builds on macOS" OFF)
 option(CAPSTONE_BUILD_DIET "Build diet library" OFF)
 option(CAPSTONE_BUILD_LEGACY_TESTS "Build legacy tests" ${PROJECT_IS_TOP_LEVEL})
 option(CAPSTONE_BUILD_CSTOOL "Build cstool" ${PROJECT_IS_TOP_LEVEL})
+option(CAPSTONE_BUILD_CSANALYZE "Build csanalyze multi-range analysis driver" ${PROJECT_IS_TOP_LEVEL})
 option(CAPSTONE_BUILD_CSTEST "Build cstest" OFF)
 option(CAPSTONE_USE_DEFAULT_ALLOC "Use default memory allocation functions" ON)
 option(CAPSTONE_USE_ARCH_REGISTRATION "Use explicit architecture registration" OFF)
@@ -198,6 +199,7 @@ set(EXTERNAL_PROJ_PATCH_DIR ${PROJECT_SOURCE_DIR}/ext_patches/)
 ## sources
 set(SOURCES_ENGINE
     cs.c
+    cs_analysis.c
     Mapping.c
     MCInst.c
     MCInstrDesc.c
@@ -227,6 +229,7 @@ set(HEADERS_COMMON
     include/capstone/arm64.h
     include/capstone/arm.h
     include/capstone/capstone.h
+    include/capstone/cs_analysis.h
     include/capstone/cs_operand.h
     include/capstone/evm.h
     include/capstone/wasm.h
@@ -1095,6 +1098,14 @@ if(CAPSTONE_BUILD_CSTOOL)
 
     if(CAPSTONE_INSTALL)
         install(TARGETS cstool EXPORT capstone-targets DESTINATION ${CMAKE_INSTALL_BINDIR})
+    endif()
+endif()
+
+if(CAPSTONE_BUILD_CSANALYZE)
+    add_executable(csanalyze csanalyze/csanalyze.c)
+    target_link_libraries(csanalyze PRIVATE capstone)
+    if(CAPSTONE_INSTALL)
+        install(TARGETS csanalyze EXPORT capstone-targets DESTINATION ${CMAKE_INSTALL_BINDIR})
     endif()
 endif()
 
